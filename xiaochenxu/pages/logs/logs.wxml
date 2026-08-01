@@ -1,0 +1,21 @@
+<!--logs.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">日志列表</text>
+    <button class="back-btn" bindtap="goBack">返回</button>
+  </view>
+  
+  <view class="logs-list">
+    <block wx:for="{{logs}}" wx:key="timeStamp">
+      <view class="log-item">
+        <text class="log-time">{{item.date}}</text>
+      </view>
+    </block>
+    
+    <block wx:if="{{logs.length === 0}}">
+      <view class="empty-log">
+        <text>暂无日志记录</text>
+      </view>
+    </block>
+  </view>
+</view>

@@ -1,0 +1,45 @@
+<view class="container">
+  <!-- 进度条 -->
+  <view class="progress-bar">
+    <view class="progress" style="width: {{(currentWordIndex / totalWords) * 100}}%"></view>
+    <text class="progress-text">{{currentWordIndex + 1}} / {{totalWords}}</text>
+  </view>
+
+  <!-- 单词卡片 -->
+  <view class="word-card">
+    <view class="word">{{currentWord.word}}</view>
+    <view class="phonetic">{{currentWord.phonetic}}</view>
+    
+    <view class="word-actions">
+      <button bindtap="showDefinition">查看释义</button>
+      <button bindtap="showExample">查看例句</button>
+    </view>
+    
+    <!-- 释义 -->
+    <view class="definition" wx:if="{{showDefinition}}">
+      <text class="label">释义：</text>
+      <text>{{currentWord.definition}}</text>
+    </view>
+    
+    <!-- 例句 -->
+    <view class="example" wx:if="{{showExample}}">
+      <text class="label">例句：</text>
+      <text>{{currentWord.example}}</text>
+    </view>
+    
+    <!-- 图片 -->
+    <view class="word-image" wx:if="{{currentWord.imageUrl}}">
+      <image src="{{currentWord.imageUrl}}" mode="widthFix"></image>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-buttons">
+    <button class="btn not-mastered" bindtap="markAsNotMastered">
+      不认识
+    </button>
+    <button class="btn mastered" bindtap="markAsMastered">
+      认识
+    </button>
+  </view>
+</view>

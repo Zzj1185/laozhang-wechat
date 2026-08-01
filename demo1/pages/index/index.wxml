@@ -1,0 +1,49 @@
+<view class="container">
+  <!-- 顶部导航 -->
+  <view class="nav-bar">
+    <text class="nav-title">购买信息管理</text>
+    <button class="add-btn" bindtap="goToAddPage">
+      <text class="add-icon">+</text>
+    </button>
+  </view>
+
+  <!-- 搜索框 -->
+  <view class="search-container">
+    <view class="search-input-wrapper">
+      <text class="search-icon">🔍</text>
+      <input class="search-input" placeholder="搜索用户姓名或手机号" bindinput="onSearchInput" value="{{searchKeyword}}" />
+      <text wx:if="{{searchKeyword}}" class="clear-btn" bindtap="clearSearch">✕</text>
+    </view>
+    <button class="search-btn" bindtap="searchOrders">搜索</button>
+  </view>
+
+  <!-- 列表内容 -->
+  <view class="list-container">
+    <view wx:for="{{purchaseList}}" wx:key="_id" class="purchase-card" bindtap="goToDetailPage" data-id="{{item._id}}">
+      <view class="card-header">
+        <text class="card-name">{{item.userName}}</text>
+        <text class="card-date">{{item.date}}</text>
+      </view>
+      
+      <view class="card-body">
+        <text class="card-product">{{item.product}}</text>
+        <text class="card-price">¥{{item.price}}</text>
+      </view>
+      
+      <view class="card-footer" wx:if="{{item.images.length > 0 || item.videos.length > 0}}">
+        <view class="media-indicator">
+          <text wx:if="{{item.images.length > 0}}">图片: {{item.images.length}}</text>
+          <text wx:if="{{item.videos.length > 0}}" class="video-indicator">视频: {{item.videos.length}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{purchaseList.length === 0}}">
+      <text class="empty-icon">📋</text>
+      <text class="empty-text">暂无购买信息</text>
+      <button class="empty-btn" bindtap="goToAddPage">添加第一条信息</button>
+    </view>
+  </view>
+</view>
+    

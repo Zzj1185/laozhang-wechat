@@ -1,0 +1,47 @@
+<view class="container">
+  <!-- 用户信息 -->
+  <view class="user-info">
+    <button wx:if="{{!hasUserInfo && canIUse}}" open-type="getUserInfo" bindgetuserinfo="getUserInfo">
+      点击登录
+    </button>
+    <view wx:else class="user-avatar">
+      <image src="{{userInfo.avatarUrl}}" mode="widthFix"></image>
+      <text>{{userInfo.nickName}}</text>
+    </view>
+  </view>
+
+  <!-- 学习数据卡片 -->
+  <view class="stats-cards">
+    <view class="stat-card">
+      <text class="stat-number">{{studyStats.studyDays}}</text>
+      <text class="stat-label">学习天数</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-number">{{studyStats.totalWords}}</text>
+      <text class="stat-label">总学习词数</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-number">{{studyStats.masteredWords}}</text>
+      <text class="stat-label">已掌握词数</text>
+    </view>
+  </view>
+
+  <!-- 单词书选择 -->
+  <view class="word-books">
+    <view class="section-title">选择单词书</view>
+    <view class="book-list">
+      <view class="book-item" wx:for="{{wordBooks}}" wx:key="_id" bindtap="selectBook" data-id="{{item._id}}">
+        <image src="{{item.coverUrl}}" mode="widthFix"></image>
+        <text>{{item.name}}</text>
+        <view class="book-info">
+          <text>{{item.wordCount}} 词</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 开始学习按钮 -->
+  <button class="start-btn" bindtap="goToLearn" wx:if="{{selectedBook}}">
+    开始学习
+  </button>
+</view>

@@ -1,0 +1,141 @@
+<view class="container">
+  <form bindsubmit="submitForm" class="form-container">
+    <!-- 用户名 -->
+    <view class="form-item">
+      <text class="form-label">用户名 *</text>
+      <input 
+        name="userName" 
+        type="text" 
+        placeholder="请输入用户名" 
+        class="form-input"
+      />
+    </view>
+
+    <!-- 购买商品 -->
+    <view class="form-item">
+      <text class="form-label">购买商品 *</text>
+      <input 
+        name="product" 
+        type="text" 
+        placeholder="请输入购买的商品" 
+        class="form-input"
+      />
+    </view>
+
+    <!-- 购买价格 -->
+    <view class="form-item">
+      <text class="form-label">购买价格 *</text>
+      <input 
+        name="price" 
+        type="number" 
+        placeholder="请输入购买价格" 
+        class="form-input"
+      />
+    </view>
+
+    <!-- 购买日期 -->
+    <view class="form-item">
+      <text class="form-label">购买日期 *</text>
+      <picker 
+        name="date"
+        mode="date" 
+        value="{{selectedDate}}" 
+        start="2000-01-01" 
+        end="{{currentDate}}"
+        bindchange="onDateChange"
+        class="date-picker"
+      >
+        <view class="picker-view">
+          {{selectedDate || '请选择日期'}}
+        </view>
+      </picker>
+    </view>
+
+    <!-- 联系方式 -->
+    <view class="form-item">
+      <text class="form-label">联系方式</text>
+      <input 
+        name="contact" 
+        type="text" 
+        placeholder="请输入联系方式" 
+        class="form-input"
+      />
+    </view>
+
+    <!-- 地址 -->
+    <view class="form-item">
+      <text class="form-label">地址</text>
+      <textarea 
+        name="address" 
+        placeholder="请输入地址" 
+        class="form-textarea"
+        auto-height
+      ></textarea>
+    </view>
+
+    <!-- 媒体文件选择区域 -->
+    <view class="form-item">
+      <text class="form-label">上传图片/视频</text>
+      <button 
+        type="button" 
+        bindtap="chooseMedia" 
+        class="choose-media-btn"
+      >
+        <icon type="camera" size="24"></icon>
+        选择图片/视频
+      </button>
+
+      <!-- 已选择的媒体文件预览 -->
+      <view class="media-preview" wx:if="{{mediaList.length > 0}}">
+        <view class="media-item" wx:for="{{mediaList}}" wx:key="index">
+          <!-- 图片预览 -->
+          <image 
+            wx:if="{{item.fileType === 'image'}}"
+            src="{{item.tempFilePath}}" 
+            class="media-thumb"
+          ></image>
+            <!-- mode="cover"  tempFilePath -->
+          {{}}
+          <!-- 视频预览（带播放图标和时长） -->
+          <view wx:if="{{item.fileType === 'video'}}" class="video-container">
+            <image 
+              src="{{item.thumbTempFilePath}}" 
+              mode="cover" 
+              class="media-thumb"
+            ></image>
+            <view class="video-overlay">
+              <icon type="play" size="32" color="#ffffff"></icon>
+            </view>
+            <view class="video-duration">
+              {{formatDuration(item.duration)}}
+            </view>
+          </view>
+          
+          <!-- 删除按钮 -->
+          <button 
+            type="button" 
+            bindtap="removeMedia" 
+            data-index="{{index}}"
+            class="remove-btn"
+          >
+            <icon type="clear" size="20" color="#ffffff"></icon>
+          </button>
+        </view>
+      </view>
+      
+      <!-- 选择数量提示 -->
+      <text class="media-count">{{mediaList.length}}/5 已选择</text>
+    </view>
+
+    <!-- 提交按钮 -->
+    <view class="form-submit">
+      <button 
+        formType="submit" 
+        class="submit-btn"
+      >
+        保存信息
+      </button>
+    </view>
+  </form>
+</view>
+    
